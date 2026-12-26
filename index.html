@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AİT TeamHub</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand-mark">AİT</div>
+      <p class="eyebrow">ABC İSTİHBARAT TEŞKİLATI</p>
+      <h1>TeamHub</h1>
+      <p class="muted">Takımın ortak çalışma alanı</p>
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Giriş yap</button>
+        <button class="tab" data-auth-tab="signup">Hesap oluştur</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-email">E-posta</label>
+        <input id="auth-email" type="email" autocomplete="email" required placeholder="ornek@eposta.com">
+        <label for="auth-password">Şifre</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="En az 8 karakter">
+        <button id="auth-submit" class="primary full" type="submit">Giriş yap</button>
+      </form>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+      <p class="tiny muted">Yeni hesaplar yönetici onayından sonra çalışma alanına erişebilir.</p>
+    </section>
+  </div>
+
+  <div id="pending-screen" class="auth-wrap hidden">
+    <section class="auth-card">
+      <div class="brand-mark">AİT</div>
+      <h1>Onay bekleniyor</h1>
+      <p class="muted">Hesabın oluşturuldu. Bir yönetici üyeliğini etkinleştirdiğinde TeamHub'a giriş yapabileceksin.</p>
+      <button id="pending-logout" class="secondary full">Çıkış yap</button>
+    </section>
+  </div>
+
+  <div id="app-screen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">AİT</div>
+        <div><strong>AİT TeamHub</strong><span>Ortak çalışma alanı</span></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Genel Bakış</button>
+        <button class="nav-link" data-page="notes"><span>▤</span> Not Defteri</button>
+        <button class="nav-link" data-page="tasks"><span>☑</span> Görevler</button>
+        <button class="nav-link" data-page="calendar"><span>▦</span> Proje Takvimi</button>
+        <button class="nav-link" data-page="board"><span>▧</span> Takım Panosu</button>
+        <button class="nav-link admin-only hidden" data-page="members"><span>♙</span> Üye Yönetimi</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip"><div class="avatar" id="user-avatar">A</div><div class="user-info"><strong id="user-email">Üye</strong><span id="user-role">Üye</span></div></div>
+        <button id="logout-button" class="logout">↪ Çıkış yap</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">ABC İSTİHBARAT TEŞKİLATI</p><h1 id="page-title">Genel Bakış</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span>Bağlantı hazır</span></div>
+      </header>
+      <div id="app-message" class="message global-message" aria-live="polite"></div>
+
+      <section id="page-dashboard" class="page">
+        <div class="welcome-panel">
+          <div><p class="eyebrow light">AİT DİJİTAL ÇALIŞMA ALANI</p><h2>Merhaba, ekip.</h2><p>Notları, görevleri ve önemli tarihleri tek merkezden takip edin.</p></div>
+          <div class="welcome-symbol">AİT<span>TEAMHUB</span></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>TOPLAM NOT</span><strong id="stat-notes">0</strong><small>Ortak not arşivi</small></article>
+          <article class="stat-card"><span>AÇIK GÖREV</span><strong id="stat-tasks">0</strong><small>Tamamlanmayı bekliyor</small></article>
+          <article class="stat-card"><span>YAKLAŞAN TARİH</span><strong id="stat-events">0</strong><small>Bugün ve sonrası</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TAKİP</p><h3>Yaklaşan tarihler</h3></div><button class="text-button" data-goto="calendar">Tümünü gör →</button></div><div id="dashboard-events" class="stack-list empty">Henüz yaklaşan tarih yok.</div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SON PAYLAŞIMLAR</p><h3>Takım panosu</h3></div><button class="text-button" data-goto="board">Panoya git →</button></div><div id="dashboard-posts" class="stack-list empty">Henüz paylaşım yok.</div></article>
+        </div>
+      </section>
+
+      <section id="page-notes" class="page hidden">
+        <div class="page-intro"><div><p class="muted">Bilgileri kategorilere ayırın ve ortak arşivde saklayın.</p></div><button class="primary" id="new-note-button">＋ Yeni not</button></div>
+        <div class="toolbar"><input id="note-search" placeholder="Notlarda ara..."><select id="note-filter"><option value="">Tüm kategoriler</option><option>Genel</option><option>Proje</option><option>Toplantı</option><option>Teknik</option><option>Fikir</option><option>Araştırma</option></select></div>
+        <div id="notes-list" class="card-grid"></div>
+      </section>
+
+      <section id="page-tasks" class="page hidden">
+        <div class="page-intro"><p class="muted">Görevleri oluşturun, sorumlu belirleyin ve ilerlemeyi takip edin.</p><button class="primary" id="new-task-button">＋ Yeni görev</button></div>
+        <div class="toolbar"><select id="task-filter"><option value="all">Tüm görevler</option><option value="open">Açık görevler</option><option value="done">Tamamlananlar</option></select></div>
+        <div id="tasks-list" class="stack-list"></div>
+      </section>
+
+      <section id="page-calendar" class="page hidden">
+        <div class="page-intro"><p class="muted">Toplantı, teslim ve proje tarihlerini ortak takvimde tutun.</p><button class="primary" id="new-event-button">＋ Tarih ekle</button></div>
+        <div id="events-list" class="card-grid"></div>
+      </section>
+
+      <section id="page-board" class="page hidden">
+        <div class="page-intro"><p class="muted">Takım duyuruları ve kısa çalışma notları.</p><button class="primary" id="new-post-button">＋ Duyuru paylaş</button></div>
+        <div id="posts-list" class="board-list"></div>
+      </section>
+
+      <section id="page-members" class="page hidden">
+        <div class="page-intro"><p class="muted">Yeni kayıt olan üyeleri onaylayın veya üyeliği kapatın.</p></div>
+        <div id="members-list" class="stack-list"></div>
+      </section>
+
+      <footer class="footer">AİT TeamHub <span>•</span> Takım içi çalışma platformu</footer>
+    </main>
+  </div>
+
+  <dialog id="item-dialog" class="modal">
+    <form id="item-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow" id="modal-eyebrow">YENİ KAYIT</p><h2 id="modal-title">Kayıt oluştur</h2></div><button type="button" class="icon-button" id="modal-close" aria-label="Kapat">×</button></div>
+      <div id="modal-fields"></div>
+      <div class="modal-actions"><button type="button" class="secondary" id="modal-cancel">Vazgeç</button><button type="submit" class="primary">Kaydet</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
